@@ -15,7 +15,6 @@
 '''
 #menu de opções do sistema bancário
 menu = """
-
 Bem vindo ao JurandasBank
 
 [D] Depositar
@@ -50,7 +49,7 @@ while True:
         print ("\nDepositar\n")
         deposito = 0.0
         while True:
-            deposito = int(input("Digite o valor que você deseja depositar: R$"))
+            deposito = float(input("Digite o valor que você deseja depositar: R$"))
             if deposito <= 0:
                 print("O valor deve conter apenas números positivos.")
             else:
@@ -68,12 +67,12 @@ while True:
             print("Você não pode realizar essa operação devido ao limite de saque diário excedido, volte amanhã.\nAgradecemos por usar o JurandasBank!")
             break
         else:
-            valor_sacado = int(input("Digite o valor que você deseja sacar: R$"))
+            valor_sacado = float(input("Digite o valor que você deseja sacar: R$"))
             while True:
                 if valor_sacado > limite:
-                    valor_sacado = int(input("Não é permitio realizar essa operação, saque é maior que R$500\nDigite outro valor: R$"))
+                    valor_sacado = float(input("Não é permitio realizar essa operação, saque é maior que R$500\nDigite outro valor: R$"))
                 elif valor_sacado > saldo:
-                    valor_sacado = int(input(f"O valor para saque excede o valor do saldo atual.\nSaldo atual é de R${saldo}.\nFavor digitar um valor válido para a operação: R$"))
+                    valor_sacado = float(input(f"O valor para saque excede o valor do saldo atual.\nSaldo atual é de R${saldo}.\nFavor digitar um valor válido para a operação: R$"))
                 else:
                     print(f"Saque no valor de R${valor_sacado} realizado.")
                     break
@@ -97,3 +96,6 @@ while True:
         print("\nEscolha uma das opções com a correspondência exata.")
 
 
+list = "Gabriel", idade = 21, cidade = "São José do Rio Preto"
+
+print (list)
