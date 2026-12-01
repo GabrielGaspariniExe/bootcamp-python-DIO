@@ -1,8 +1,7 @@
-'''
-
-Exercícios de Listas em Python:
+'''Exercícios de Listas em Python:
 1. Lista de compras:
-Menu em laço: adicionar item, remover pelo nome, mostrar a lista numerada e limpar tudo. Não aceite itens repetidos, ignorando maiúsculas.'''
+Menu em laço: adicionar item, remover pelo nome, mostrar a lista numerada e limpar tudo.
+Não aceite itens repetidos, ignorando maiúsculas.'''
 
 menu = """
     LISTA DE ITENS ORGANIZADA
@@ -12,41 +11,52 @@ menu = """
     [R] Remover Item
     [V] Visualizar Lista
     [E] Excluir Lista
+    [F] Finalizar Listagem
     
 """
 
 lista = []
-item_adicionado = ""
 
 while True:
-    opcao = input(menu)
-    
+    opcao = input(menu).strip().upper()
+
     if opcao == "A":
-        item_adicionado = input(print(""))
-        lista.append(item_adicionado)
-        print(f"Item {item_adicionado} adicionado na lista.")
+        item_adicionado = input("Digite o item que você deseja adicionar: ").strip()
+        
+        # Verifica se o item já existe ignorando maiúsculas/minúsculas
+        if any(item.lower() == item_adicionado.lower() for item in lista):
+            print(f"O item '{item_adicionado}' já está na lista.")
+        elif item_adicionado:
+            lista.append(item_adicionado)
+            print(f"Item '{item_adicionado}' adicionado na lista.")
+
+    elif opcao == "R":
+        item_removido = input("Digite o item que deseja remover: ").strip()
+        # Busca o item na lista ignorando maiúsculas/minúsculas para remover
+        encontrado = next((item for item in lista if item.lower() == item_removido.lower()), None)
+        
+        if encontrado:
+            lista.remove(encontrado)
+            print(f"Item '{encontrado}' foi removido da lista.")
+        else:
+            print("Item não encontrado na lista.")
+
+    elif opcao == "V":
+        if not lista:
+            print("A lista está vazia.")
+        else:
+            # Percorre a lista usando nomes distintos para índice e item
+            for indice, item in enumerate(lista, start=1):
+                print(f"{indice}: {item}")
+
+    elif opcao == "E":
+        lista.clear()  # Parênteses adicionados para executar a limpeza
+        print("A lista foi excluída.")
+
+    elif opcao == "F":
+        print(f"Lista criada: {lista}\nObrigado por usar a JurandasList!")
+        break
+
     else:
-        print("Erro")
-    break
+        print("Escolha uma das opções exatas do menu.")
 
-print(lista)
-
-
-
-
-'''2. Mediana e moda:
-Leia números até digitar 0 e calcule, sem bibliotecas, a média, a mediana (atenção a quantidades pares e ímpares), a moda (tratando empates)
-e a amplitude.
-
-3. Fila de atendimento:
-Use uma lista como fila (o primeiro a chegar é o primeiro a sair): chegar, atender o próximo e mostrar a fila com a posição de cada pessoa.
-Trate fila vazia. Bônus: refaça como pilha e compare.
-
-4. Tabuleiro 4x4:
-Crie uma matriz de zeros, deixe o usuário marcar posições (linha e coluna) com 1, mostre o tabuleiro formatado, conte as marcadas e diga se alguma
-linha ou coluna está completa. Teste criar a matriz com [[0] * 4] * 4, marque uma posição e descubra por que mais de uma linha muda.
-
-5. Fatiamento e comprehension: Com list(range(1, 21)), gere os quadrados dos pares, os múltiplos de 3 em ordem inversa, os 5 últimos e um a cada 3.
-Depois "achate" [[1, 2], [3], [4, 5, 6]] numa lista simples.
-
-'''
